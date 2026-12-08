@@ -88,7 +88,12 @@ class Automation(ApiResource):
         return f"{hour}:{str(abs(minute)).zfill(2)} {meridiem}"
 
     def get_execution_time(self, include_prefix=False):
-        """Return a friendly string indicating when the schedule will execute."""
+        """Return a friendly string, in the same format as hub.
+
+        Indicates when the time the schedule will execute.
+        """
+        # {'id': 437, 'type': 14, 'enabled': False, 'days': 127, 'hour': 1, 'min': 0, 'bleId': 2, 'sceneId': 220, 'errorShd_Ids': []}
+        # {'enabled': True, 'sceneId': 14067, 'daySunday': False, 'dayMonday': True, 'dayTuesday': True, 'dayWednesday': True, 'dayThursday': True, 'dayFriday': True, 'daySaturday': False, 'eventType': 0, 'hour': 7, 'minute': 0, 'id': 38971}
 
         if self.api_version >= 3:
             # 2 = Before sunrise, 10 = After sunrise
@@ -135,7 +140,10 @@ class Automation(ApiResource):
         return f"Unknown Event {event_type}"
 
     def get_execution_days(self):
-        """Return a friendly string indicating the days the schedule will execute."""
+        """Return a friendly string, in the same format as hub.
+        
+        Indicates when the days the schedule will execute.
+        """
 
         if self.api_version >= 3:
             day_mapping = {
