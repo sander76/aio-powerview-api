@@ -90,6 +90,10 @@ Shades not listed will get their features from their **capabilities**, unfortuna
 
 ## Changelog
 
+### v3.4.2
+- Add friendly string to automation response
+- Enforce string type on name attributes
+
 ### v3.4.1
 - Correct erroneous naming in function naming
 - Handle empty responses from gen 1 hubs

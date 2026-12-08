@@ -86,13 +86,13 @@ class ApiResource(ApiBase):
         return self._id
 
     @property
-    def name(self):
+    def name(self) -> str:
         """Name of the resource.
 
         If conversion to unicode somehow
         didn't go well value is returned in base64 encoding.
         """
-        return (
+        return str(
             self._raw_data.get(ATTR_PTNAME)
             or self._raw_data.get(ATTR_NAME_UNICODE)
             or self._parse(ATTR_NAME, converter=base64_to_unicode, data=self._raw_data)
@@ -134,7 +134,7 @@ class ApiEntryPoint(ApiBase):
         try:
             for resource in self._loop_raw(resources):
                 self._sanitize_resource(resource)
-        except (KeyError, TypeError):
+        except KeyError, TypeError:
             _LOGGER.warning("No shade data available")
             return
 
