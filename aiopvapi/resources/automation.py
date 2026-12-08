@@ -51,8 +51,8 @@ class Automation(ApiResource):
     def name(self) -> str:
         """Return the automation name."""
         if self._name is not None:
-            return self._name
-        return self._raw_data.get(ATTR_ID)
+            return str(self._name)
+        return str(self._raw_data.get(ATTR_ID))
 
     @property
     def scene_id(self) -> str:
@@ -87,13 +87,8 @@ class Automation(ApiResource):
         hour = self.convert_to_12_hour(hour)
         return f"{hour}:{str(abs(minute)).zfill(2)} {meridiem}"
 
-    def get_execution_time(self):
-        """Return a friendly string, in the same format as hub.
-
-        Indicates when the time the schedule will execute.
-        """
-        # {'id': 437, 'type': 14, 'enabled': False, 'days': 127, 'hour': 1, 'min': 0, 'bleId': 2, 'sceneId': 220, 'errorShd_Ids': []}
-        # {'enabled': True, 'sceneId': 14067, 'daySunday': False, 'dayMonday': True, 'dayTuesday': True, 'dayWednesday': True, 'dayThursday': True, 'dayFriday': True, 'daySaturday': False, 'eventType': 0, 'hour': 7, 'minute': 0, 'id': 38971}
+    def get_execution_time(self, include_prefix=False):
+        """Return a friendly string indicating when the schedule will execute."""
 
         if self.api_version >= 3:
             # 2 = Before sunrise, 10 = After sunrise
@@ -101,8 +96,8 @@ class Automation(ApiResource):
             sunrise = [2, 10]
             valid_events = [2, 6, 10, 14]
         else:
-            # - Sunrise = 1, Sunset = 2
-            # before and after are caluclated by hour/minute
+            # Sunrise = 1, Sunset = 2
+            # Before and after are calculated by the minute offset
             sunrise = [1]
             valid_events = [1, 2]
 
@@ -114,15 +109,16 @@ class Automation(ApiResource):
         hour = self.raw_data.get(attr_hour)
         minute = self.raw_data.get(attr_minute)
 
-        # event type 0 represents clock based for all generations
+        # Event type 0 represents clock-based schedules for all generations
         if event_type == 0:
-            return self.format_time(hour, minute)
+            time = self.format_time(hour, minute)
+            return f"at {time}" if include_prefix else time
 
         if event_type in valid_events:
             when = "Sunrise" if event_type in sunrise else "Sunset"
 
             if hour == 0 and minute == 0:
-                return f"At {when}"
+                return f"at {when}" if include_prefix else f"At {when}"
 
             if self.api_version >= 3:
                 before_after = "Before" if event_type in [2, 6] else "After"
@@ -130,18 +126,16 @@ class Automation(ApiResource):
                 before_after = "Before" if minute < 0 else "After"
                 hour = abs(minute) // 60
                 minute = abs(minute) % 60
-                # hour = floor(abs(minute) / 60)
-                # minute = abs(minute) - (hour * 60)
+
+            if include_prefix:
+                before_after = before_after.lower()
+
             return f"{hour}h {minute}m {before_after} {when}"
-            # return f"{abs(hour)}h {abs(minute)}m {before_after} {when}"
 
         return f"Unknown Event {event_type}"
 
     def get_execution_days(self):
-        """Return a friendly string, in the same format as hub.
-
-        Indicates when the days the schedule will execute.
-        """
+        """Return a friendly string indicating the days the schedule will execute."""
 
         if self.api_version >= 3:
             day_mapping = {
@@ -170,20 +164,33 @@ class Automation(ApiResource):
             }
 
             enabled_days = [
-                day_mapping[key]
-                for key, value in self.raw_data.items()
-                if key in day_mapping and value
+                day for key, day in day_mapping.items() if self.raw_data.get(key)
             ]
 
         if len(enabled_days) == len(day_mapping):
-            output = "Every Day"
-        elif set(enabled_days) == {"Sat", "Sun"}:
-            output = "Weekends"
-        elif set(enabled_days) == {"Mon", "Tue", "Wed", "Thu", "Fri"}:
-            output = "Weekdays"
-        else:
-            output = ", ".join(enabled_days)
-        return output
+            return "Every Day"
+
+        if set(enabled_days) == {"Sat", "Sun"}:
+            return "Weekends"
+
+        if set(enabled_days) == {"Mon", "Tue", "Wed", "Thu", "Fri"}:
+            return "Weekdays"
+
+        return ", ".join(enabled_days)
+
+    def get_execution_string(self) -> str:
+        """Return a friendly string describing the schedule execution."""
+
+        schedule_name = self.name
+        schedule_days = self.get_execution_days()
+        schedule_time = self.get_execution_time(include_prefix=True)
+
+        if schedule_days and schedule_days != "Every Day":
+            schedule_days = f"on {schedule_days}"
+
+        return " ".join(
+            part for part in (schedule_name, schedule_days, schedule_time) if part
+        )
 
     @property
     def details(self) -> dict[str, str]:
