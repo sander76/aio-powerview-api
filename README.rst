@@ -12,7 +12,9 @@ Links
 - https://www.hunterdouglas.com/operating-systems/powerview-motorization
 
 Changelog
----------
+
+**v3.4.3**
+- Allow using cached scene data for automations
 
 **v3.4.2**
 - Add friendly string to automation response

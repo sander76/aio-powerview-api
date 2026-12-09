@@ -90,6 +90,9 @@ Shades not listed will get their features from their **capabilities**, unfortuna
 
 ## Changelog
 
+### v3.4.3
+- Allow using cached scene data for automations
+
 ### v3.4.2
 - Add friendly string to automation response
 - Enforce string type on name attributes
