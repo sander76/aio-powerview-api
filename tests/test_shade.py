@@ -34,6 +34,16 @@ SHADE_RAW_DATA = {
 }
 
 
+def test_silhouette_halo_duolite_type_name():
+    request = Mock(spec=AioRequest)
+    request.hub_ip = FAKE_BASE_URL
+    request.api_path = "home"
+    request.api_version = 3
+    shade = factory({"id": 1, "type": 81, "capabilities": 10}, request)
+
+    assert shade.type_name == "Silhouette Halo Duolite"
+
+
 @pytest.mark.asyncio
 @pytest.mark.parametrize(
     ("model", "capability", "open_tilt"),

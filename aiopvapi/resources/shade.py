@@ -1139,7 +1139,7 @@ class ShadeDualOverlappedTilt180(ShadeDualOverlappedTilt90):
     Tilt on these is unique in that it requires the rear shade open and front shade closed.
     """
 
-    shade_types = ()
+    shade_types = (ShadeType(81, "Silhouette Halo Duolite"),)
 
     capability = ShadeCapability(
         10,
