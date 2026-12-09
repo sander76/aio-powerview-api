@@ -1158,11 +1158,9 @@ class ShadeDualOverlappedTilt180(ShadeDualOverlappedTilt90):
     ) -> None:
         """Initialize shade with sheer front and rear blockout + tilt."""
         super().__init__(raw_data, shade_type, request)
+        self._open_position_tilt = ShadePosition(tilt=MID_POSITION)
         if self.api_version < 3:
             self.shade_limits = ShadeLimits(tilt_max=MAX_POSITION)
-        elif self.type_id == 81:
-            # One right-arrow press opens the vanes; full tilt over-rotates them.
-            self._open_position_tilt = ShadePosition(tilt=MID_POSITION)
 
 
 class ShadeDualOverlappedIlluminated(ShadeDualOverlapped):

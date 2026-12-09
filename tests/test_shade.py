@@ -37,7 +37,7 @@ SHADE_RAW_DATA = {
 @pytest.mark.asyncio
 @pytest.mark.parametrize(
     ("model", "capability", "open_tilt"),
-    [(81, 10, 0.5), (999, 10, 1.0), (38, 9, 1.0)],
+    [(81, 10, 0.5), (999, 10, 0.5), (38, 9, 1.0)],
 )
 async def test_gen3_duolite_tilt_commands(model, capability, open_tilt):
     request = Mock(spec=AioRequest)
