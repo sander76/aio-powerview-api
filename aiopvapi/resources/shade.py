@@ -1139,7 +1139,7 @@ class ShadeDualOverlappedTilt180(ShadeDualOverlappedTilt90):
     Tilt on these is unique in that it requires the rear shade open and front shade closed.
     """
 
-    shade_types = ()
+    shade_types = (ShadeType(81, "Silhouette Halo Duolite"),)
 
     capability = ShadeCapability(
         10,
@@ -1158,6 +1158,7 @@ class ShadeDualOverlappedTilt180(ShadeDualOverlappedTilt90):
     ) -> None:
         """Initialize shade with sheer front and rear blockout + tilt."""
         super().__init__(raw_data, shade_type, request)
+        self._open_position_tilt = ShadePosition(tilt=MID_POSITION)
         if self.api_version < 3:
             self.shade_limits = ShadeLimits(tilt_max=MAX_POSITION)
 

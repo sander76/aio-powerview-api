@@ -1,7 +1,9 @@
-from unittest.mock import Mock
+from unittest.mock import Mock, call
+
+import pytest
 
 from aiopvapi.helpers.aiorequest import AioRequest
-from aiopvapi.resources.shade import BaseShade, ShadeType, ShadePosition
+from aiopvapi.resources.shade import BaseShade, ShadeType, ShadePosition, factory
 from aiopvapi.helpers.constants import (
     ATTR_POSKIND1,
     ATTR_POSITION1,
@@ -30,6 +32,42 @@ SHADE_RAW_DATA = {
     "positions": {"posKind1": 1, "position1": 0},
     "firmware": {"revision": 1, "subRevision": 8, "build": 1944},
 }
+
+
+def test_silhouette_halo_duolite_type_name():
+    request = Mock(spec=AioRequest)
+    request.hub_ip = FAKE_BASE_URL
+    request.api_path = "home"
+    request.api_version = 3
+    shade = factory({"id": 1, "type": 81, "capabilities": 10}, request)
+
+    assert shade.type_name == "Silhouette Halo Duolite"
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    ("model", "capability", "open_tilt"),
+    [(81, 10, 0.5), (999, 10, 0.5), (38, 9, 1.0)],
+)
+async def test_gen3_duolite_tilt_commands(model, capability, open_tilt):
+    request = Mock(spec=AioRequest)
+    request.hub_ip = FAKE_BASE_URL
+    request.api_version = 3
+    request.api_path = "home"
+    shade = factory(
+        {"id": 1, "type": model, "capabilities": capability, "positions": {}},
+        request,
+    )
+
+    await shade.tilt_open()
+    await shade.tilt(ShadePosition(tilt=100))
+    await shade.tilt_close()
+
+    url = f"http://{FAKE_BASE_URL}/home/shades/positions"
+    assert request.put.await_args_list == [
+        call(url, data={"positions": {"tilt": target}}, params={"ids": 1})
+        for target in (open_tilt, 1.0, 0.0)
+    ]
 
 
 class TestShade(TestApiResource):
