@@ -92,6 +92,7 @@ Shades not listed will get their features from their **capabilities**, unfortuna
 
 ### v3.4.3
 - Allow using cached scene data for automations
+- Update capability 10 to use midpoint as open position
 
 ### v3.4.2
 - Add friendly string to automation response
