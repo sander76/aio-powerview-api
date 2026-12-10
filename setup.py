@@ -17,7 +17,7 @@ DESCRIPTION = "Powerview blinds API wrapper"
 URL = "https://github.com/sander76/aio-powerview-api"
 EMAIL = None
 AUTHOR = "Sander Teunissen"
-REQUIRES_PYTHON = ">=3.5.0"
+REQUIRES_PYTHON = ">=3.12"
 VERSION = None
 
 # What packages are required for this module to be executed?
@@ -109,9 +109,9 @@ setup(
         # Full list: https://pypi.python.org/pypi?%3Aaction=list_classifiers
         "License :: OSI Approved :: MIT License",
         "Programming Language :: Python",
-        "Programming Language :: Python :: 3.7",
-        "Programming Language :: Python :: 3.8",
-        "Programming Language :: Python :: 3.9",
+        "Programming Language :: Python :: 3.12",
+        "Programming Language :: Python :: 3.13",
+        "Programming Language :: Python :: 3.14",
         "Programming Language :: Python :: Implementation :: CPython",
         "Programming Language :: Python :: Implementation :: PyPy",
     ],

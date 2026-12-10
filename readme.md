@@ -97,6 +97,8 @@ Shades not listed will get their features from their **capabilities**, unfortuna
 ### v3.4.2
 - Add friendly string to automation response
 - Enforce string type on name attributes
+- Importing aiopvapi 3.4.2 on Python 3.12 or 3.13 raises a syntax error.
+  Version 3.4.3 fixes the error and sets the minimum supported Python version to 3.12.
 
 ### v3.4.1
 - Correct erroneous naming in function naming
