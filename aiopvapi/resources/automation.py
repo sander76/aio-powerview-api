@@ -225,10 +225,11 @@ class Automation(ApiResource):
             "scenes",
             str(self.scene_id),
         )
-        self._scene: Scene = Scene(
-            await self.request.get(scene_url),
-            self.request,
-        )
+        self.set_associated_scene_data(await self.request.get(scene_url))
+
+    def set_associated_scene_data(self, scene: Scene | dict) -> None:
+        """Associate an already-fetched Scene or its raw data with this automation."""
+        self._scene = scene if isinstance(scene, Scene) else Scene(scene, self.request)
         self._name = self._scene.name
         self._room_id = self._scene.room_id
 

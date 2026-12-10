@@ -90,30 +90,46 @@ Shades not listed will get their features from their **capabilities**, unfortuna
 
 ## Changelog
 
+### v3.4.3
+
+- Allow using cached scene data for automations
+- Update capability 10 to use midpoint as open position
+- Importing aiopvapi 3.4.2 on Python 3.12 or 3.13 raises a syntax error.
+  Version 3.4.3 fixes the error and sets the minimum supported Python version to 3.12.
+
 ### v3.4.2
+
 - Add friendly string to automation response
 - Enforce string type on name attributes
 
 ### v3.4.1
+
 - Correct erroneous naming in function naming
 - Handle empty responses from gen 1 hubs
 - Handle scenemembers api endpoint case sensitive
 - Update automation primary key to eventid
 
 ### v3.4.0
+
 - BREAKING CHANGE: Update SceneMembers api to use Scene ID as index over Shade ID
 - Patch bad logging of errornous warning message
 - Update scene tests to use fixtures
 
+<details>
+<summary>Older releases</summary>
+
 ### v3.3.0
+
 - Limit battery max to 100%
 - Move co-ordinator of shades from HA to API Core
 - Remove shade limiter causing issues with tilt shades
 
 ### v3.2.1
+
 - Add type 57 (Carole Roman Shades)
 
 ### v3.2.0
+
 - Bug fix for gen1 shades with bad data
 - Fix bad close position on tilt shades
 - Add hub registration capability
@@ -121,12 +137,15 @@ Shades not listed will get their features from their **capabilities**, unfortuna
 - Add retry logic to battery status requests
 
 ### v3.1.2
+
 - Add type 72 (Silhoutte)
 
 ### v3.1.1
+
 - Fix missed timeout blocks and handle in websession
 
 ### v3.1.0
+
 - General docstring updates
 - Handle kwargs in websessions for management of timeout internally
 - Update error handling in tools
@@ -196,6 +215,8 @@ Shades not listed will get their features from their **capabilities**, unfortuna
 ### 1.6.15
 
 - Constrain aiohttp package versions.
+
+</details>
 
 ## Links
 
