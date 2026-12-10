@@ -134,7 +134,7 @@ class ApiEntryPoint(ApiBase):
         try:
             for resource in self._loop_raw(resources):
                 self._sanitize_resource(resource)
-        except KeyError, TypeError:
+        except (KeyError, TypeError):
             _LOGGER.warning("No shade data available")
             return
 
