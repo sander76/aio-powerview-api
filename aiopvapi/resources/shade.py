@@ -730,6 +730,7 @@ class ShadeBottomUp(BaseShade):
         ShadeType(52, "Banded Shades"),
         ShadeType(53, "Sonnette"),
         ShadeType(57, "Carole Roman Shades"),
+        ShadeType(67, "Duette Arch"),
         ShadeType(84, "Vignette"),
     )
 
