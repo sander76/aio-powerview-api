@@ -47,6 +47,7 @@ Shades not listed will get their features from their **capabilities**, unfortuna
 | Curtain, Split Stack                  |  71  |      3     |
 | Designer Roller                       |   1  |      0     |
 | Duette                                |   6  |      0     |
+| Duette Arch                           |  67  |      0     |
 | Duette, Top Down Bottom Up            |   8  |      7     |
 | Duette Architella, Top Down Bottom Up |  33  |      7     |
 | Duette DuoLite, Top Down Bottom Up    |   9  |      7     |

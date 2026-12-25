@@ -70,6 +70,38 @@ async def test_gen3_duolite_tilt_commands(model, capability, open_tilt):
     ]
 
 
+@pytest.mark.asyncio
+async def test_gen3_duette_arch_is_not_inverted():
+    """Type 67 reports capability 6, but its primary is not inverted."""
+    request = Mock(spec=AioRequest)
+    request.hub_ip = FAKE_BASE_URL
+    request.api_version = 3
+    request.api_path = "home"
+    shade = factory(
+        {
+            "id": 41,
+            "type": 67,
+            "capabilities": 6,
+            "positions": {"primary": 0.31, "secondary": 0, "tilt": 0},
+        },
+        request,
+    )
+
+    assert shade.type_name == "Duette Arch"
+    assert shade.capability.type == 0
+    assert not shade.capability.capabilities.primary_inverted
+    assert shade.current_position.primary == 31
+
+    await shade.open()
+    await shade.close()
+
+    sent = [
+        kwargs["data"]["positions"]["primary"]
+        for _, kwargs in request.put.await_args_list
+    ]
+    assert sent == [1.0, 0.0]
+
+
 class TestShade(TestApiResource):
     def get_resource_raw_data(self):
         return SHADE_RAW_DATA
